@@ -1,7 +1,6 @@
 name: Deploy Schema to GitHub Pages
 
 on:
-  push:
   workflow_dispatch:
 
 permissions:
