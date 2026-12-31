@@ -1,0 +1,13 @@
+{
+  "latest": "v10.5",
+  "versions": [
+    {
+      "version": "10.5",
+      "tag": "v10.5",
+      "files": {
+        "min": "v10.5/schema.min.json",
+        "human": "v10.5/schema.human.json"
+      }
+    }
+  ]
+}
