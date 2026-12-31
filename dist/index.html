@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telegram Bot API Schema</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --badge-bg: #1f6feb26;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f8fa;
+        --card: #ffffff;
+        --border: #d0d7de;
+        --text: #1f2328;
+        --muted: #656d76;
+        --accent: #0969da;
+        --badge-bg: #ddf4ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    h1 { margin: 0 0 0.5rem; font-size: 1.75rem; }
+    p.sub { margin: 0 0 1.5rem; color: var(--muted); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .card h2 { margin: 0 0 0.75rem; font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    ul { margin: 0; padding-left: 1.25rem; }
+    li { margin: 0.35rem 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.875em;
+    }
+    .links-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.75rem; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Telegram Bot API Structured Schema</h1>
+    <p class="sub">
+      Machine-readable JSON schemas for the Telegram Bot API.
+    </p>
+
+    <div class="card">
+      <h2>Quick Links</h2>
+      <ul>
+        <li><a href="./versions.json"><code>/versions.json</code></a> (version manifest)</li>
+        <li><a href="./latest/schema.min.json"><code>/latest/schema.min.json</code></a> (compact, production)</li>
+        <li><a href="./latest/schema.human.json"><code>/latest/schema.human.json</code></a> (human-readable)</li>
+      </ul>
+      <div class="links-row">
+        <a href="https://github.com/adasThePrime/botapi-schema">GitHub</a>
+        <a href="https://github.com/adasThePrime/botapi-schema/issues/new">Report an Issue</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Available Versions</h2>
+      <div id="versions">Loading versions...</div>
+    </div>
+  </main>
+
+  <script>
+    fetch("./versions.json")
+      .then((r) => r.json())
+      .then((data) => {
+        const el = document.getElementById("versions");
+        if (!data.versions || !data.versions.length) {
+          el.textContent = "No versions found.";
+          return;
+        }
+        el.innerHTML = data.versions
+          .map((v) => {
+            const isLatest = v.tag === data.latest;
+            return `
+              <div style="margin-bottom: 0.75rem;">
+                <strong>Bot API ${v.tag}</strong>
+                ${isLatest ? '<span class="badge">latest</span>' : ""}
+                <ul>
+                  <li><a href="./${v.files.min}"><code>${v.files.min}</code></a></li>
+                  <li><a href="./${v.files.human}"><code>${v.files.human}</code></a></li>
+                </ul>
+              </div>
+            `;
+          })
+          .join("");
+      })
+      .catch(() => {
+        document.getElementById("versions").textContent = "Failed to load versions.json.";
+      });
+  </script>
+</body>
+</html>
